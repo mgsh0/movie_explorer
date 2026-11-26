@@ -1,4 +1,4 @@
-import { API_BASE_URL, API_TOKEN } from "./config";
+import { API_BASE_URL, API_TOKEN } from './config'
 
 export async function request<T>(path: string, params: Record<string, string> = {}): Promise<T> {
   const url = new URL(API_BASE_URL + path)

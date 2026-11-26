@@ -1,29 +1,35 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { Movie } from '@/types/movie'
-import { IMAGE_BASE_URL } from '@/api/config';
+import { IMAGE_BASE_URL } from '@/api/config'
 
 const props = defineProps<{ movie: Movie }>()
 
 const posterUrl = computed(() => {
- if (!props.movie.poster_path) return ''
- return `${IMAGE_BASE_URL}/w342${props.movie.poster_path}`
+  if (!props.movie.poster_path) return ''
+  return `${IMAGE_BASE_URL}/w342${props.movie.poster_path}`
 })
 
 const year = computed(() => {
-  if(!props.movie.release_date) return '—'
+  if (!props.movie.release_date) return '—'
   return new Date(props.movie.release_date).getFullYear()
 })
 
 const rating = computed(() => {
-  if(props.movie.vote_count === 0) return '—'
+  if (props.movie.vote_count === 0) return '—'
   return props.movie.vote_average.toFixed(1)
 })
 </script>
 
 <template>
   <article class="movie-card">
-    <img v-if="posterUrl" :src="posterUrl" :alt="movie.title" class="movie-card__poster" />
+    <img
+      v-if="posterUrl"
+      :src="posterUrl"
+      loading="lazy"
+      :alt="movie.title"
+      class="movie-card__poster"
+    />
     <div v-else class="movie-card__poster movie-card__poster--empty">
       <span>Нет постера</span>
     </div>
@@ -49,7 +55,6 @@ const rating = computed(() => {
   width: 100%;
   aspect-ratio: 2/3;
   object-fit: cover;
-
 }
 
 .movie-card__poster--empty {
@@ -83,5 +88,4 @@ const rating = computed(() => {
   line-height: 20px;
   margin: 0;
 }
-
 </style>

@@ -6,5 +6,5 @@ export function getPopularMovies(page = 1) {
 }
 
 export function getTopRatedMovies(page = 1) {
-  return request<MoviesResponse>('/movie/top_rated', {page: String(page)})
+  return request<MoviesResponse>('/movie/top_rated', { page: String(page) })
 }
